@@ -30,7 +30,7 @@ def hash_password(password: str) -> str:
     try:
         return cast(str, pwd_context.hash(password))
     except ValueError:
-        hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+        hashed_password=see .env file
         return hashed_password.decode("utf-8")
 
 
@@ -56,7 +56,7 @@ def create_access_token(subject: str) -> tuple[str, datetime]:
     settings = get_settings()
     return _create_token(
         subject=subject,
-        token_type="access",
+        token_type=see .env file
         expires_delta=timedelta(minutes=settings.access_token_expire_minutes),
     )
 
@@ -65,7 +65,7 @@ def create_refresh_token(subject: str) -> tuple[str, datetime]:
     settings = get_settings()
     return _create_token(
         subject=subject,
-        token_type="refresh",
+        token_type=see .env file
         expires_delta=timedelta(days=settings.refresh_token_expire_days),
     )
 
@@ -119,3 +119,5 @@ async def get_current_user(
     if user is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
     return user
+
+

@@ -2,8 +2,8 @@ let accessToken: string | null = null;
 let refreshToken: string | null = null;
 
 export function setTokens(access: string, refresh: string): void {
-  accessToken = access;
-  refreshToken = refresh;
+  accessToken=see .env file
+  refreshToken=see .env file
 }
 
 export function getAccessToken(): string | null {
@@ -15,10 +15,12 @@ export function getRefreshToken(): string | null {
 }
 
 export function clearTokens(): void {
-  accessToken = null;
-  refreshToken = null;
+  accessToken=see .env file
+  refreshToken=see .env file
 }
 
 export function isAuthenticated(): boolean {
   return Boolean(accessToken);
 }
+
+

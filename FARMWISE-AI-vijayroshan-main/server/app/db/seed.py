@@ -417,7 +417,7 @@ async def seed_database() -> None:
                             )
                         )
 
-            password_hash = hash_password("pass123")
+            password_hash=see .env file
             for user_seed in SEED_USERS:
                 region = region_map[cast(str, user_seed["state"])]
                 session.add(
@@ -425,7 +425,7 @@ async def seed_database() -> None:
                         name=cast(str, user_seed["name"]),
                         email=cast(str, user_seed["email"]),
                         phone_number="9000000000",
-                        password_hash=password_hash,
+                        password_hash=see .env file
                         region_id=region.id,
                         water_availability=cast(str, user_seed["water_availability"]),
                         irrigation_type=cast(str, user_seed["irrigation_type"]),
@@ -450,3 +450,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+

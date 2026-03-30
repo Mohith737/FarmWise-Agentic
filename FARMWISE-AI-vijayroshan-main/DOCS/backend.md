@@ -16,11 +16,11 @@ API prefix: `/api`
 ## Environment Variables
 
 ```env
-DATABASE_URL=postgresql+asyncpg://user:password@localhost:5433/farmwise
-SECRET_KEY=your-secret-key-here
+DATABASE_URL=see .env file
+SECRET_KEY=see .env file
 ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=30
-REFRESH_TOKEN_EXPIRE_DAYS=7
+ACCESS_TOKEN_EXPIRE_MINUTES=see .env file
+REFRESH_TOKEN_EXPIRE_DAYS=see .env file
 AGENT_SERVICE_URL=http://localhost:8001
 ```
 
@@ -74,7 +74,7 @@ Request:
 {
   "name": "Farmer Name",
   "email": "farmer@example.com",
-  "password": "pass123",
+  "password": "see .env file",
   "phone_number": "9999999999",
   "region_id": "uuid"
 }
@@ -96,7 +96,7 @@ Request:
 ```json
 {
   "email": "farmer@example.com",
-  "password": "pass123"
+  "password": "see .env file"
 }
 ```
 
@@ -112,7 +112,7 @@ Request:
 
 ```json
 {
-  "refresh_token": "jwt"
+  "refresh_token": "see .env file"
 }
 ```
 
@@ -128,7 +128,7 @@ Request:
 
 ```json
 {
-  "refresh_token": "jwt"
+  "refresh_token": "see .env file"
 }
 ```
 
@@ -323,3 +323,5 @@ Verified during this update:
 
 - backend tests pass
 - seed command completes against the local PostgreSQL compose database
+
+

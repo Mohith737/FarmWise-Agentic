@@ -29,7 +29,7 @@ async def register(
         db,
         name=body.name,
         email=body.email,
-        password=body.password,
+        password=see .env file
         phone_number=body.phone_number,
         region_id=body.region_id,
     )
@@ -61,3 +61,5 @@ async def logout(
 ) -> APIResponse[MessageAck]:
     await logout_user(db, refresh_token=body.refresh_token)
     return APIResponse(message="Refresh token revoked", data=MessageAck(detail="Logout completed"))
+
+

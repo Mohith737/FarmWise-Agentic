@@ -13,7 +13,7 @@ async def test_register_login_refresh_logout(client: AsyncClient, seeded_region:
         json={
             "name": "New Farmer",
             "email": "newfarmer@example.com",
-            "password": "pass123",
+            "password": "see .env file",
             "phone_number": "9876543210",
             "region_id": str(seeded_region.id),
         },
@@ -21,7 +21,7 @@ async def test_register_login_refresh_logout(client: AsyncClient, seeded_region:
     assert register_response.status_code == 201
     register_body = register_response.json()
     assert register_body["success"] is True
-    refresh_token = register_body["data"]["tokens"]["refresh_token"]
+    refresh_token=see .env file
 
     login_response = await client.post(
         "/api/auth/login",
@@ -41,3 +41,5 @@ async def test_register_login_refresh_logout(client: AsyncClient, seeded_region:
 
     invalid_refresh = await client.post("/api/auth/refresh", json={"refresh_token": refresh_token})
     assert invalid_refresh.status_code == 401
+
+

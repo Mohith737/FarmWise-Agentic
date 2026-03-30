@@ -10,12 +10,12 @@ from app.auth.jwt import (
 
 
 def test_password_hash_and_verify() -> None:
-    password_hash = hash_password("pass123")
+    password_hash=see .env file
     assert verify_password("pass123", password_hash)
 
 
 def test_wrong_password_fails() -> None:
-    password_hash = hash_password("pass123")
+    password_hash=see .env file
     assert not verify_password("wrong-pass", password_hash)
 
 
@@ -30,3 +30,5 @@ def test_refresh_token_payload_contains_refresh_type() -> None:
     token, _ = create_refresh_token("user-123")
     payload = decode_token(token)
     assert payload["token_type"] == "refresh"
+
+

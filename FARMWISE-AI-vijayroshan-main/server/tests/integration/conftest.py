@@ -117,7 +117,7 @@ async def seeded_user(session_factory, seeded_region: Region) -> User:  # type: 
             name="Test Farmer",
             email="farmer@example.com",
             phone_number="9999999999",
-            password_hash=hash_password("pass123"),
+            password_hash=see .env file
             region_id=seeded_region.id,
             water_availability="Tank irrigation",
             irrigation_type="Flood",
@@ -133,3 +133,5 @@ async def seeded_user(session_factory, seeded_region: Region) -> User:  # type: 
 def auth_headers(seeded_user: User) -> dict[str, str]:
     access_token, _ = create_access_token(str(seeded_user.id))
     return {"Authorization": f"Bearer {access_token}"}
+
+

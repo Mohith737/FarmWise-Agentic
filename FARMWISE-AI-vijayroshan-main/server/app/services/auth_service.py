@@ -36,11 +36,11 @@ async def _build_auth_payload(db: AsyncSession, user: User) -> AuthPayload:
     await _store_refresh_token(
         db,
         user_id=user.id,
-        token=refresh_token,
+        token=see .env file
         expires_at=refresh_expires_at,
     )
     return AuthPayload(
-        tokens=TokenPair(access_token=access_token, refresh_token=refresh_token),
+        tokens=see .env file
         user=UserSummary.model_validate(user),
     )
 
@@ -70,7 +70,7 @@ async def register_user(
         name=name,
         email=normalized_email,
         phone_number=phone_number,
-        password_hash=hash_password(password),
+        password_hash=see .env file
         region_id=region.id,
         water_availability=region.default_water_availability,
     )
@@ -101,7 +101,7 @@ async def refresh_access_token(db: AsyncSession, *, refresh_token: str) -> Acces
         )
 
     result = await db.execute(select(RefreshToken).where(RefreshToken.token == refresh_token))
-    stored_token = result.scalar_one_or_none()
+    stored_token=see .env file
     if stored_token is None or stored_token.revoked:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Refresh token is invalid"
@@ -120,8 +120,10 @@ async def refresh_access_token(db: AsyncSession, *, refresh_token: str) -> Acces
 
 async def logout_user(db: AsyncSession, *, refresh_token: str) -> None:
     result = await db.execute(select(RefreshToken).where(RefreshToken.token == refresh_token))
-    stored_token = result.scalar_one_or_none()
+    stored_token=see .env file
     if stored_token is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Refresh token not found")
     stored_token.revoked = True
     await db.commit()
+
+
